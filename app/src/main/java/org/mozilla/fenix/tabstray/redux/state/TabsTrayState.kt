@@ -174,6 +174,7 @@ data class TabsTrayState(
      * @property tabGroupsDragAndDropEnabled: Whether drag and drop is enabled for Tab Groups.
      * @property tabGroupsOnboardingEnabled Whether the onboarding card for Tab Groups is enabled.
      * @property tabGroupsLiveReorderEnabled Whether in-place reorder is enabled for drag and drop.
+     * @property closeAllTabsWithoutConfirmation Whether closing all tabs skips the confirmation dialog.
      * @property homepageAsNewTabEnabled Whether the homepage as a new tab feature is enabled, which gates the Tab
      *   Groups create FAB.
      * @property isInDebugMode Whether the app is in a debug state or has secret menu enabled.
@@ -186,6 +187,7 @@ data class TabsTrayState(
         val tabGroupsDragAndDropEnabled: Boolean = false,
         val tabGroupsOnboardingEnabled: Boolean = false,
         val tabGroupsLiveReorderEnabled: Boolean = false,
+        val closeAllTabsWithoutConfirmation: Boolean = false,
         val homepageAsNewTabEnabled: Boolean = false,
         val isInDebugMode: Boolean = false,
         val showTabAutoCloseBanner: Boolean = false,

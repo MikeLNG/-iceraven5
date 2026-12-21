@@ -79,6 +79,11 @@ class TabsSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
                 it.onPreferenceChangeListener = SharedPreferenceUpdater()
             }
 
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_close_all_tabs_without_confirmation).also {
+            it.isChecked = requireComponents.settings.closeAllTabsWithoutConfirmation
+            it.onPreferenceChangeListener = SharedPreferenceUpdater()
+        }
+
         tabGroups =
             requirePreference<SwitchPreferenceCompat>(R.string.pref_key_tab_groups).also {
                 it.isChecked = requireComponents.settings.tabGroupsEnabled

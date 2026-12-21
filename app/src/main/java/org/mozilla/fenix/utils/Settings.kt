@@ -320,6 +320,13 @@ class Settings(
             default = true,
         )
 
+    /** Indicates whether or not closing all tabs from the tab manager skips the confirmation dialog. */
+    var closeAllTabsWithoutConfirmation by
+        booleanPreference(
+            appContext.getPreferenceKey(R.string.pref_key_close_all_tabs_without_confirmation),
+            default = false,
+        )
+
     private val homescreenSections: Map<HomeScreenSection, Boolean>
         get() = FxNimbus.features.homescreen.value().sectionsEnabled
 

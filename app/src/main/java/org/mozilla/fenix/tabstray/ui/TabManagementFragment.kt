@@ -678,6 +678,7 @@ class TabManagementFragment : Fragment() {
                             restoredState.config.copy(
                                 displayTabsInGrid = settings.gridTabView,
                                 homepageAsNewTabEnabled = settings.enableHomepageAsNewTab,
+                                closeAllTabsWithoutConfirmation = settings.closeAllTabsWithoutConfirmation,
                                 tabGroupsEnabled = settings.tabGroupsEnabled,
                             )
                     ) ?: createInitialState(args, settings),
@@ -748,6 +749,7 @@ class TabManagementFragment : Fragment() {
                         tabGroupsLiveReorderEnabled = settings.tabGroupsLiveReorderEnabled,
                         tabGroupsOnboardingEnabled = settings.tabGroupsOnboardingEnabled,
                         homepageAsNewTabEnabled = settings.enableHomepageAsNewTab,
+                        closeAllTabsWithoutConfirmation = settings.closeAllTabsWithoutConfirmation,
                         displayTabsInGrid = settings.gridTabView,
                         isInDebugMode =
                             Config.channel.isDebug || requireComponents.settings.showSecretDebugMenuThisSession,

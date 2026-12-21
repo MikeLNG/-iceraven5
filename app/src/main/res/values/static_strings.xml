@@ -22,6 +22,9 @@
     <!-- App preference label for keeping the debug menu (secret settings, secret debug info, nimbus experiments, etc.) permanently revealed -->
     <string name="preferences_persistent_debug_menu" translatable="false">Keep Debug Menu revealed</string>
 
+    <!-- Title of the tab setting that closes all tabs without asking for confirmation first -->
+    <string name="preferences_close_all_tabs_without_confirmation" translatable="false">Close all tabs without confirmation</string>
+
     <!-- Secret Settings Strings -->
     <!-- Label for the secret settings preference -->
     <string name="preferences_debug_settings">Secret Settings</string>

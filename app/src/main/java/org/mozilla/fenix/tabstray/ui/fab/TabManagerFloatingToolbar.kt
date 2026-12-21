@@ -130,10 +130,7 @@ internal fun TabManagerFloatingToolbar(
 
             Spacer(modifier = Modifier.width(FirefoxTheme.layout.space.static100))
 
-            Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.CenterEnd,
-            ) {
+            Box(contentAlignment = Alignment.CenterEnd) {
                 FloatingToolbarFAB(
                     state = state,
                     onOpenNewNormalTabClicked = onOpenNewNormalTabClicked,
@@ -164,6 +161,19 @@ private fun FloatingToolbarActions(
 ) {
     var showBottomAppBarMenu by remember { mutableStateOf(false) }
     var showCloseAllTabsDialog by remember { mutableStateOf(false) }
+    val onCloseAllTabsRequested = {
+        if (state.config.closeAllTabsWithoutConfirmation) {
+            onDeleteAllTabsClick()
+        } else {
+            showCloseAllTabsDialog = true
+        }
+    }
+    val hasTabsToClose =
+        when (state.selectedPage) {
+            Page.NormalTabs -> state.normalTabsState.items.isNotEmpty()
+            Page.PrivateTabs -> state.privateBrowsing.tabs.isNotEmpty()
+            else -> false
+        }
 
     val menuItems =
         generateMenuItems(
@@ -177,7 +187,7 @@ private fun FloatingToolbarActions(
             onNewTabGroupClick = onNewTabGroupClick,
             onEnterMultiselectModeClick = onEnterMultiselectModeClick,
             onSelectAllTabsClick = onSelectAllTabsClick,
-            onDeleteAllTabsClick = { showCloseAllTabsDialog = true },
+            onDeleteAllTabsClick = onCloseAllTabsRequested,
         )
 
     Card(
@@ -203,6 +213,19 @@ private fun FloatingToolbarActions(
                 ) {
                     Icon(
                         painter = painterResource(iconsR.drawable.mozac_ic_search_24),
+                        contentDescription = null,
+                    )
+                }
+            }
+
+            if (hasTabsToClose) {
+                IconButton(
+                    onClick = onCloseAllTabsRequested,
+                    contentDescription = stringResource(id = R.string.tab_tray_menu_item_close),
+                    modifier = Modifier.testTag(TabsTrayTestTag.CLOSE_ALL_TABS_BUTTON),
+                ) {
+                    Icon(
+                        painter = painterResource(iconsR.drawable.mozac_ic_delete_24),
                         contentDescription = null,
                     )
                 }

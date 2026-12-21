@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -185,10 +186,87 @@ class TabManagerFloatingToolbarTest {
         composeTestRule.onNodeWithTag(TabsTrayTestTag.FAB).assertDoesNotExist()
     }
 
+    @Test
+    fun `GIVEN confirmation is required WHEN clicking the close all tabs button THEN tabs close only once confirmed`() {
+        var closed = 0
+        setTestContent(
+            initialState = TabsTrayState(normalTabsState = TabsTrayState.NormalTabsState(items = testTabs)),
+            onDeleteAllTabsClick = { closed++ },
+        )
+
+        composeTestRule.onNodeWithTag(TabsTrayTestTag.CLOSE_ALL_TABS_BUTTON).assertIsDisplayed().performClick()
+        assert(closed == 0)
+
+        composeTestRule
+            .onNodeWithText(testContext.getString(R.string.tab_manager_close_all_tabs_dialog_confirm))
+            .performClick()
+        assert(closed == 1)
+    }
+
+    @Test
+    fun `GIVEN confirmation is skipped WHEN clicking the close all tabs button THEN tabs close immediately`() {
+        var closed = 0
+        setTestContent(
+            initialState =
+                TabsTrayState(
+                    selectedPage = Page.PrivateTabs,
+                    privateBrowsing = TabsTrayState.PrivateBrowsingState(tabs = testTabs),
+                    config = TabsTrayState.TabsTrayConfig(closeAllTabsWithoutConfirmation = true),
+                ),
+            onDeleteAllTabsClick = { closed++ },
+        )
+
+        composeTestRule.onNodeWithTag(TabsTrayTestTag.CLOSE_ALL_TABS_BUTTON).assertIsDisplayed().performClick()
+
+        assert(closed == 1)
+        composeTestRule
+            .onNodeWithText(testContext.getString(R.string.tab_manager_close_all_tabs_dialog_title))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun `GIVEN confirmation is skipped WHEN clicking the close all tabs menu item THEN tabs close immediately`() {
+        var closed = 0
+        setTestContent(
+            initialState =
+                TabsTrayState(
+                    normalTabsState = TabsTrayState.NormalTabsState(items = testTabs),
+                    config = TabsTrayState.TabsTrayConfig(closeAllTabsWithoutConfirmation = true),
+                ),
+            onDeleteAllTabsClick = { closed++ },
+        )
+
+        composeTestRule.onNodeWithTag(TabsTrayTestTag.THREE_DOT_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(CLOSE_ALL_TABS).performClick()
+
+        assert(closed == 1)
+    }
+
+    @Test
+    fun `GIVEN there are no normal tabs THEN the close all tabs button is hidden`() {
+        setTestContent(initialState = TabsTrayState(selectedPage = Page.NormalTabs))
+
+        composeTestRule.onNodeWithTag(TabsTrayTestTag.CLOSE_ALL_TABS_BUTTON).assertDoesNotExist()
+    }
+
+    @Test
+    fun `GIVEN there are normal tabs WHEN on the synced tabs page THEN the close all tabs button is hidden`() {
+        setTestContent(
+            initialState =
+                TabsTrayState(
+                    selectedPage = Page.SyncedTabs,
+                    normalTabsState = TabsTrayState.NormalTabsState(items = testTabs),
+                )
+        )
+
+        composeTestRule.onNodeWithTag(TabsTrayTestTag.CLOSE_ALL_TABS_BUTTON).assertDoesNotExist()
+    }
+
     private fun setTestContent(
         initialState: TabsTrayState,
         theme: Theme = Theme.Light,
         onSyncedTabsFabClicked: () -> Unit = {},
+        onDeleteAllTabsClick: () -> Unit = {},
     ) {
         val tabsTrayStore = TabsTrayStore(initialState = initialState)
 
@@ -202,7 +280,7 @@ class TabManagerFloatingToolbarTest {
                     onSyncedTabsFabClicked = onSyncedTabsFabClicked,
                     onTabSettingsClick = {},
                     onAccountSettingsClick = {},
-                    onDeleteAllTabsClick = {},
+                    onDeleteAllTabsClick = onDeleteAllTabsClick,
                     onRecentlyClosedClick = {},
                 )
             }

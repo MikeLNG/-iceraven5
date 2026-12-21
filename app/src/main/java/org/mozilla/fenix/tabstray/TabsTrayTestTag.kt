@@ -31,6 +31,9 @@ internal object TabsTrayTestTag {
     const val SHARE_ALL_TABS = "$THREE_DOT_BUTTON.shareAllTabs"
     const val TAB_SETTINGS = "$THREE_DOT_BUTTON.tabSettings"
 
+    // Floating toolbar
+    const val CLOSE_ALL_TABS_BUTTON = "$TABS_TRAY.closeAllTabsButton"
+
     // FAB
     const val FAB = "$TABS_TRAY.fab"
 
