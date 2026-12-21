@@ -96,9 +96,6 @@ internal fun TopSites(
     onTopSitesItemBound: () -> Unit,
     onAddShortcutClicked: () -> Unit,
 ) {
-    // Deliberately not persisted: every new homepage starts collapsed.
-    var isExpanded by remember { mutableStateOf(false) }
-
     TopSites(
         topSites = state.topSites,
         topSiteColors = state.colors,
@@ -117,13 +114,9 @@ internal fun TopSites(
         onSponsorPrivacyClicked = interactor::onSponsorPrivacyClicked,
         onTopSitesItemBound = onTopSitesItemBound,
         onAddShortcutClicked = onAddShortcutClicked,
-        onExpandToggleClick = {
-            val expanded = !isExpanded
-            isExpanded = expanded
-            interactor.onExpandToggleClicked(expanded)
-        },
-        isExpandToggleEnabled = state.isExpandToggleEnabled,
-        isExpanded = isExpanded,
+        // Iceraven: always show every shortcut, so there is nothing to expand or collapse.
+        isExpandToggleEnabled = false,
+        isExpanded = true,
     )
 }
 

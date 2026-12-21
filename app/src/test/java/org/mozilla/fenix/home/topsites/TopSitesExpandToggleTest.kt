@@ -217,95 +217,43 @@ class TopSitesExpandToggleTest {
     }
 
     @Test
-    fun `GIVEN the section starts collapsed WHEN the toggle is clicked THEN every shortcut is shown`() {
+    fun `GIVEN more shortcuts than two rows hold THEN all are shown with the add tile and no toggle`() {
         setStatefulTopSitesContent(count = MORE_THAN_PHONE_FITS)
 
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(PHONE_COLLAPSED)
-
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(MORE_THAN_PHONE_FITS)
+        assertEverythingShown(MORE_THAN_PHONE_FITS)
     }
 
     @Test
-    fun `GIVEN the experiment is off and more shortcuts than fit THEN the grid is truncated with no toggle or tile`() {
-        setStatefulTopSitesContent(
-            count = MORE_THAN_PHONE_FITS,
-            isExpandToggleEnabled = false,
-        )
+    fun `GIVEN the experiment is off and more shortcuts than two rows hold THEN all are still shown`() {
+        setStatefulTopSitesContent(count = MORE_THAN_PHONE_FITS, isExpandToggleEnabled = false)
 
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(PHONE_COLLAPSED)
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.EXPAND_TOGGLE).assertCountEquals(0)
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(0)
+        assertEverythingShown(MORE_THAN_PHONE_FITS)
     }
 
     @Test
-    fun `GIVEN the experiment is off and fewer shortcuts than fit THEN the add shortcut tile is shown`() {
-        setStatefulTopSitesContent(
-            count = FEWER_THAN_PHONE_FITS,
-            isExpandToggleEnabled = false,
-        )
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(FEWER_THAN_PHONE_FITS)
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(1)
-    }
-
-    @Test
-    fun `GIVEN exactly two rows of shortcuts WHEN the toggle is clicked THEN the add shortcut tile is revealed`() {
+    fun `GIVEN exactly two rows of shortcuts THEN the add shortcut tile is shown with no toggle`() {
         setStatefulTopSitesContent(count = PHONE_COLLAPSED)
 
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(0)
-
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(PHONE_COLLAPSED)
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(1)
+        assertEverythingShown(PHONE_COLLAPSED)
     }
 
     @Test
-    fun `GIVEN exactly two rows and expanded WHEN the toggle is clicked THEN the tile is hidden again`() {
-        setStatefulTopSitesContent(count = PHONE_COLLAPSED)
+    fun `GIVEN fewer shortcuts than two rows hold THEN the add shortcut tile is shown with no toggle`() {
+        setStatefulTopSitesContent(count = FEWER_THAN_PHONE_FITS)
 
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(0)
+        assertEverythingShown(FEWER_THAN_PHONE_FITS)
     }
 
     @Test
-    fun `GIVEN a wide screen holding every shortcut and the add tile enabled THEN the toggle still reveals the tile`() {
+    fun `GIVEN a wide screen holding exactly two rows THEN the add shortcut tile is shown with no toggle`() {
         setStatefulTopSitesContent(count = WIDE_COLLAPSED, width = WIDE_WIDTH)
 
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(0)
+        assertEverythingShown(WIDE_COLLAPSED)
+    }
 
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
+    private fun assertEverythingShown(count: Int) {
+        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(count)
         composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(1)
-    }
-
-    @Test
-    fun `GIVEN more shortcuts than fit WHEN collapsed THEN the add shortcut tile is hidden`() {
-        setStatefulTopSitesContent(count = MORE_THAN_PHONE_FITS)
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(0)
-    }
-
-    @Test
-    fun `GIVEN more shortcuts than fit WHEN expanded THEN the add shortcut tile is shown`() {
-        setStatefulTopSitesContent(count = MORE_THAN_PHONE_FITS)
-
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.ADD_SHORTCUT_ROOT).assertCountEquals(1)
-    }
-
-    @Test
-    fun `GIVEN the section is expanded WHEN the toggle is clicked again THEN it collapses`() {
-        setStatefulTopSitesContent(count = MORE_THAN_PHONE_FITS)
-
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-        composeTestRule.onNodeWithTag(TopSitesTestTag.EXPAND_TOGGLE).performClick()
-
-        composeTestRule.onAllNodesWithTag(TopSitesTestTag.TOP_SITE_ITEM_ROOT).assertCountEquals(PHONE_COLLAPSED)
+        composeTestRule.onAllNodesWithTag(TopSitesTestTag.EXPAND_TOGGLE).assertCountEquals(0)
     }
 }
